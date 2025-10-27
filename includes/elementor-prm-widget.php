@@ -855,6 +855,15 @@ class Elementor_PRM_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'title_typography',
+                'selector' => '{{WRAPPER}} .prm-card-title, {{WRAPPER}} .prm-card-title a',
+                'exclude' => ['line_height'], // Optional: exclude specific typography controls
+            ]
+        );
+
         $this->add_control(
             'title_color',
             [
@@ -962,6 +971,15 @@ class Elementor_PRM_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        // Single typography control for all meta text
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'meta_typography',
+                'selector' => '{{WRAPPER}} .prm-card-meta',
+            ]
+        );
+
         $this->add_control(
             'source_color',
             [
@@ -981,30 +999,6 @@ class Elementor_PRM_Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .prm-date' => 'color: {{VALUE}}',
                 ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name' => 'meta_typography',
-                'selector' => '{{WRAPPER}} .prm-card-meta',
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name' => 'source_typography',
-                'selector' => '{{WRAPPER}} .prm-source',
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name' => 'date_typography',
-                'selector' => '{{WRAPPER}} .prm-date',
             ]
         );
 
@@ -1056,6 +1050,7 @@ class Elementor_PRM_Widget extends \Elementor\Widget_Base {
         );
 
         $this->end_controls_section();
+
 
         // Grid Layout Section
         $this->start_controls_section(
@@ -1671,6 +1666,20 @@ class Elementor_PRM_Widget extends \Elementor\Widget_Base {
             transition: color 0.3s ease;
         }
 
+        .prm-card-title,
+        .prm-card-title a {
+            font-family: var(--title-typography-font-family, inherit);
+            font-size: var(--title-typography-font-size, 20px);
+            font-weight: var(--title-typography-font-weight, 600);
+            line-height: var(--title-typography-line-height, 1.3);
+            letter-spacing: var(--title-typography-letter-spacing, 0px);
+            text-transform: var(--title-typography-text-transform, none);
+            font-style: var(--title-typography-font-style, normal);
+            text-decoration: var(--title-typography-text-decoration, none);
+            color: var(--title-color, #333);
+        }
+
+
         .prm-card-excerpt {
             color: #666;
             line-height: 1.5;
@@ -1753,7 +1762,7 @@ class Elementor_PRM_Widget extends \Elementor\Widget_Base {
                 margin: 0 1px;
                 font-size: 14px;
             }
-        }
+
         </style>';
     }
 }
