@@ -48,7 +48,7 @@ class PressReleaseManagerPro {
             'public' => true,
             'has_archive' => true,
             'menu_icon' => 'dashicons-media-document',
-            'supports' => array('title', 'editor', 'thumbnail', 'excerpt'),
+            'supports' => array('title', 'editor', 'thumbnail', 'excerpt','author'),
             'show_in_rest' => true,
             // Remove taxonomies from supports
             'taxonomies' => array(), // Empty array to remove any taxonomy associations
